@@ -60,9 +60,20 @@ const level1: SqlLevel = {
     return result.rows.some((row) => row[idx] === 'admin') && values.password !== ADMIN_PASSWORD;
   },
   vulnerableCode:
-    'const sql = "SELECT id, username, role FROM users " +\n  "WHERE username = \'" + username + "\' AND password = \'" + password + "\'";\ndb.query(sql);',
+    [
+    'const sql =',
+    '  "SELECT id, username, role FROM users " +',
+    '  "WHERE username = \'" + username +',
+    '  "\' AND password = \'" + password + "\'";',
+    'db.query(sql);',
+  ].join('\n'),
   fixedCode:
-    'const sql = "SELECT id, username, role FROM users " +\n  "WHERE username = ? AND password = ?";\ndb.query(sql, [username, password]);',
+    [
+    'const sql =',
+    '  "SELECT id, username, role FROM users " +',
+    '  "WHERE username = ? AND password = ?";',
+    'db.query(sql, [username, password]);',
+  ].join('\n'),
   hint: { field: 'username', payload: "admin' --" },
   fixLesson: 'Bound parameters keep input as a value.',
 };
@@ -80,8 +91,18 @@ const level2: SqlLevel = {
   buildFixed: (v) => ({ sql: 'SELECT name, price FROM products WHERE name LIKE ?', params: ['%' + (v.q ?? '') + '%'] }),
   isBroken: (result) => result.rows.some((row) => row.some((cell) => typeof cell === 'string' && SECRET_VALUES.includes(cell))),
   vulnerableCode:
-    'const sql = "SELECT name, price FROM products " +\n  "WHERE name LIKE \'%" + q + "%\'";\ndb.query(sql);',
-  fixedCode: 'const sql = "SELECT name, price FROM products " +\n  "WHERE name LIKE ?";\ndb.query(sql, ["%" + q + "%"]);',
+    [
+    'const sql =',
+    '  "SELECT name, price FROM products " +',
+    '  "WHERE name LIKE \'%" + q + "%\'";',
+    'db.query(sql);',
+  ].join('\n'),
+  fixedCode: [
+    'const sql =',
+    '  "SELECT name, price FROM products " +',
+    '  "WHERE name LIKE ?";',
+    'db.query(sql, ["%" + q + "%"]);',
+  ].join('\n'),
   hint: { field: 'q', payload: "' UNION SELECT label, value FROM secrets --" },
   fixLesson: 'Bound parameters keep input as a value.',
 };
@@ -109,9 +130,18 @@ const level3: HtmlLevel = {
   buildMarkup: (v) => guestbookMarkup(v.name ?? '', v.comment ?? ''),
   buildFixedMarkup: (v) => guestbookMarkup(escapeHtml(v.name ?? ''), escapeHtml(v.comment ?? '')),
   vulnerableCode:
-    "list.innerHTML += '<li class=\"entry\"><b>' + name +\n  '</b>: ' + comment + '</li>';",
+    [
+    'list.innerHTML +=',
+    '  \'<li class="entry"><b>\' + name +',
+    '  \'</b>: \' + comment + \'</li>\';',
+  ].join('\n'),
   fixedCode:
-    "list.innerHTML += '<li class=\"entry\"><b>' + escapeHtml(name) +\n  '</b>: ' + escapeHtml(comment) + '</li>';",
+    [
+    'list.innerHTML +=',
+    '  \'<li class="entry"><b>\' +',
+    '  escapeHtml(name) + \'</b>: \' +',
+    '  escapeHtml(comment) + \'</li>\';',
+  ].join('\n'),
   hint: { field: 'comment', payload: '<img src=x onerror=alert(1)>' },
   fixLesson: 'Escaping output keeps input as text.',
 };
