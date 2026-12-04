@@ -1,8 +1,8 @@
 import { runQuery } from '../db/demoDb';
 import { traceSql } from '../engine/sqlTrace';
-import { buildTainted, plain } from '../engine/taint';
+import { app, buildTainted, plain } from '../engine/taint';
 import type { Level, SqlLevel } from '../levels/levels';
-import { markBroken } from '../state/progress';
+import { markBroken, markFixed } from '../state/progress';
 import { mountHtmlLevel } from './htmlLevelView';
 import { renderError, renderIdle, renderRows } from './resultView';
 import type { AppContext } from './shell';
@@ -49,7 +49,8 @@ export function mountLevel(body: HTMLElement, level: Level, ctx: AppContext): vo
   const stampBroken = q('stamp-broken');
   const stampFixed = q('stamp-fixed');
   const runBtn = q<HTMLButtonElement>('run');
-  let lastValues: Record<string, string> | null = null; // read by the fix replay
+  let mode: 'vulnerable' | 'fixed' = 'vulnerable';
+  let lastValues: Record<string, string> | null = null;
   const emptyHint = 'Type in the form to see your input inside the query.';
 
   const values = (): Record<string, string> => {
@@ -59,7 +60,23 @@ export function mountLevel(body: HTMLElement, level: Level, ctx: AppContext): vo
   };
 
   const drawTrace = (animate: boolean) => {
-    renderTrace(traceEl, traceSql(buildTainted(lvl.buildQuery(values()))), { kind: 'sql', animate, emptyHint });
+    if (mode === 'fixed') {
+      const { sql, params } = lvl.buildFixed(values());
+      renderTrace(traceEl, traceSql(buildTainted([app(sql)])), { kind: 'sql', animate, emptyHint, boundValues: params });
+    } else {
+      renderTrace(traceEl, traceSql(buildTainted(lvl.buildQuery(values()))), { kind: 'sql', animate, emptyHint });
+    }
+  };
+
+  const setMode = (m: 'vulnerable' | 'fixed') => {
+    mode = m;
+    q('tab-vulnerable').setAttribute('aria-selected', String(m === 'vulnerable'));
+    q('tab-fixed').setAttribute('aria-selected', String(m === 'fixed'));
+    const pre = document.createElement('pre');
+    pre.className = 'code-block';
+    pre.dataset.testid = 'app-code';
+    pre.textContent = m === 'fixed' ? lvl.fixedCode : lvl.vulnerableCode;
+    q('app-code').replaceWith(pre);
   };
 
   drawTrace(false);
@@ -74,19 +91,46 @@ export function mountLevel(body: HTMLElement, level: Level, ctx: AppContext): vo
     const db = await ctx.dbPromise;
     const v = values();
     lastValues = v;
-    void lastValues;
-    const sql = plain(buildTainted(lvl.buildQuery(v)));
-    const res = runQuery(db, sql);
-    drawTrace(true);
-    if (res.ok) {
-      renderRows(resultEl, res);
-      if (lvl.isBroken(res, v)) {
-        stampBroken.hidden = false;
-        stampBroken.classList.add('is-new');
-        ctx.onProgress(markBroken(ctx.progress, lvl.id, v[lvl.hint.field]));
-      }
+    let res;
+    if (mode === 'fixed') {
+      const { sql, params } = lvl.buildFixed(v);
+      res = runQuery(db, sql, params);
     } else {
+      res = runQuery(db, plain(buildTainted(lvl.buildQuery(v))));
+    }
+    drawTrace(true);
+    if (!res.ok) {
       renderError(resultEl, 'The database rejected this query', res.error);
+      return;
+    }
+    renderRows(resultEl, res);
+    const broken = lvl.isBroken(res, v);
+    if (mode === 'vulnerable' && broken) {
+      stampBroken.hidden = false;
+      stampBroken.classList.add('is-new');
+      ctx.onProgress(markBroken(ctx.progress, lvl.id, v[lvl.hint.field]));
+    } else if (mode === 'fixed' && !broken && ctx.progress[lvl.id].broken) {
+      stampFixed.hidden = false;
+      stampFixed.classList.add('is-new');
+      ctx.onProgress(markFixed(ctx.progress, lvl.id));
+    }
+  });
+
+  q('tab-vulnerable').addEventListener('click', () => {
+    setMode('vulnerable');
+    drawTrace(false);
+  });
+  q('tab-fixed').addEventListener('click', () => {
+    setMode('fixed');
+    drawTrace(false);
+  });
+  q('apply-fix').addEventListener('click', () => {
+    setMode('fixed');
+    if (lastValues) {
+      for (const f of lvl.fields) (body.querySelector(`#f-${f.name}`) as HTMLInputElement).value = lastValues[f.name] ?? '';
+      form.requestSubmit();
+    } else {
+      drawTrace(false);
     }
   });
 
