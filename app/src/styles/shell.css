@@ -13,9 +13,9 @@
 .rail [aria-current=page]{background:var(--color-rail-current)}
 .rail [aria-current=page] .rail-num{color:var(--color-rail);background:var(--color-rail-text)}
 @media (hover:hover) and (pointer:fine){.rail-level:hover,.rail-report:hover{background:rgba(255,255,255,0.05)}}
-.rail-note{margin-top:auto;font-size:var(--text-small);line-height:var(--leading-small);color:var(--color-rail-muted)}
+.rail-note{text-wrap:pretty;margin-top:auto;font-size:var(--text-small);line-height:var(--leading-small);color:var(--color-rail-muted)}
 .app-main{padding:var(--space-6);min-width:0}
 .app-main>*{max-width:var(--content-max)}
 .level-kicker{margin:0 0 var(--space-1);font-family:var(--font-code);font-size:var(--text-small);line-height:var(--leading-small);font-weight:600;color:var(--color-text-muted)}
 .app-main h1{margin:0 0 var(--space-2);font-size:var(--text-h1);line-height:var(--leading-h1);font-weight:700;letter-spacing:-0.01em}
-.mission{margin:0 0 var(--space-5);max-width:68ch;color:var(--color-text-muted)}
+.mission{text-wrap:pretty;margin:0 0 var(--space-5);max-width:68ch;color:var(--color-text-muted)}
