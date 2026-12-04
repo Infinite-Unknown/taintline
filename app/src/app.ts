@@ -66,6 +66,9 @@ export function mountApp(root: HTMLElement): void {
     shell.setActive(route);
     shell.setStamps(ctx.progress);
     document.title = `${title} - Taintline`;
+    main.classList.remove('route-enter');
+    void main.offsetWidth;
+    main.classList.add('route-enter');
   }
 
   window.addEventListener('hashchange', render);

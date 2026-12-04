@@ -1,1 +1,12 @@
 /* Entrance motion, the breach mark and reduced motion. */
+@keyframes rise-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes row-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes stamp-in{from{opacity:0;transform:scale(0.92)}to{opacity:1;transform:none}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+.app-main.route-enter>*{animation:rise-in var(--dur-base) var(--ease-out) both}
+.btn{transition:transform var(--dur-press) var(--ease-out),background-color var(--dur-fast) ease}
+.btn:active:not(:disabled){transform:scale(0.97)}
+.result-row{animation:row-in 200ms var(--ease-out) both;animation-delay:calc(var(--i,0) * 30ms)}
+.stamp.is-new{animation:stamp-in 220ms var(--ease-out) both}
+.code-block{animation:fade-in var(--dur-fast) var(--ease-out) both}
+.hint:not([hidden]){animation:fade-in var(--dur-fast) var(--ease-out) both}
