@@ -6,6 +6,7 @@
   --color-rail: #0E3B3D;          /* shell rail (committed colour) */
   --color-rail-text: #E6F2F1;
   --color-rail-muted: #9FC2C0;
+  --color-rail-current: rgba(255, 255, 255, 0.12);
   --color-text: #0D1B1C;
   --color-text-muted: #4B5E5F;
   --color-border: #CBD8D8;

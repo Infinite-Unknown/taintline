@@ -6,11 +6,12 @@
 .rail-levels{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-1)}
 .rail-level,.rail-report{display:grid;grid-template-columns:24px 1fr;column-gap:var(--space-2);row-gap:var(--space-1);padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);color:var(--color-rail-text);text-decoration:none}
 .rail-report{grid-template-columns:1fr;font-weight:600}
-.rail-num{font-family:var(--font-code);font-size:var(--text-small);font-weight:600;color:var(--color-rail-muted);font-variant-numeric:tabular-nums}
+.rail-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-top:1px;border-radius:var(--radius-sm);font-family:var(--font-code);font-size:var(--text-small);font-weight:600;color:var(--color-rail-muted);font-variant-numeric:tabular-nums}
 .rail-title{font-weight:600}
 .rail-stamps{grid-column:2;display:flex;gap:var(--space-1)}
 .rail-stamps:not(:has(.stamp:not([hidden]))){display:none}
-.rail [aria-current=page]{background:rgba(255,255,255,0.08);box-shadow:inset 3px 0 0 var(--color-accent-text)}
+.rail [aria-current=page]{background:var(--color-rail-current)}
+.rail [aria-current=page] .rail-num{color:var(--color-rail);background:var(--color-rail-text)}
 @media (hover:hover) and (pointer:fine){.rail-level:hover,.rail-report:hover{background:rgba(255,255,255,0.05)}}
 .rail-note{margin-top:auto;font-size:var(--text-small);line-height:var(--leading-small);color:var(--color-rail-muted)}
 .app-main{padding:var(--space-6);min-width:0}
