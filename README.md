@@ -8,9 +8,9 @@ An in-browser security lab. You break a small demo app with injection, watch eac
 
 ## Links
 
-- Feature video: VIDEO_FEATURE_URL
-- Backup demo video (5 minutes): VIDEO_BACKUP_URL
-- Slides (PDF export in [slides/Taintline.pdf](slides/Taintline.pdf)): SLIDES_URL
+- Feature video: https://youtu.be/xkTnhqu8Hog
+- Backup demo video (5 minutes): https://youtu.be/uK4EScsPQh4
+- Slides (PDF export in [slides/Taintline.pdf](slides/Taintline.pdf)): https://docs.google.com/presentation/d/1kEhB_8aKX3sZDFt_Sm5ZxzaFOL9-VNSfBL7cZHw4Fdo/edit?usp=sharing
 
 ## Project description
 
