@@ -4,7 +4,7 @@ import { app, buildTainted, plain } from '../engine/taint';
 import type { Level, SqlLevel } from '../levels/levels';
 import { markBroken, markFixed } from '../state/progress';
 import { mountHtmlLevel } from './htmlLevelView';
-import { renderError, renderIdle, renderRows } from './resultView';
+import { renderError, renderIdle, renderLoading, renderRows } from './resultView';
 import type { AppContext } from './shell';
 import { renderTrace } from './traceView';
 
@@ -80,7 +80,21 @@ export function mountLevel(body: HTMLElement, level: Level, ctx: AppContext): vo
   };
 
   drawTrace(false);
-  renderIdle(resultEl, 'Run the query to see what the database returns.');
+  const idleText = 'Run the query to see what the database returns.';
+  runBtn.disabled = true;
+  runBtn.textContent = 'Starting database...';
+  renderLoading(resultEl);
+  ctx.dbPromise.then(
+    () => {
+      runBtn.disabled = false;
+      runBtn.textContent = lvl.submitLabel;
+      if (!resultEl.querySelector('[data-testid=result-count], [data-testid=result-error]')) renderIdle(resultEl, idleText);
+    },
+    () => {
+      runBtn.textContent = lvl.submitLabel;
+      renderError(resultEl, 'The practice database could not start in this browser.', 'Reload the page to try again.');
+    },
+  );
   if (ctx.progress[lvl.id].broken) stampBroken.hidden = false;
   if (ctx.progress[lvl.id].fixed) stampFixed.hidden = false;
 

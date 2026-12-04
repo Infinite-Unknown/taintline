@@ -8,6 +8,16 @@ export function renderIdle(el: HTMLElement, text: string): void {
   el.replaceChildren(p);
 }
 
+export function renderLoading(el: HTMLElement): void {
+  const box = document.createElement('div');
+  box.className = 'skeleton';
+  box.dataset.testid = 'result-loading';
+  box.setAttribute('aria-label', 'Starting database');
+  box.style.minHeight = 'var(--space-5)'; // keeps the placeholder visible before the level styles load
+  for (let i = 0; i < 3; i++) box.appendChild(document.createElement('span'));
+  el.replaceChildren(box);
+}
+
 export function renderRows(el: HTMLElement, r: QueryOk): void {
   const n = r.rows.length;
   const count = document.createElement('p');
