@@ -1,20 +1,20 @@
 # 🏆 Devpost Submission Guide
 
 > **Goal:** by the end of this guide your project is live on Devpost with everything judges need.
-> ⏱ Time needed: ~20 minutes. Do this BEFORE the deadline rush — you can edit until the deadline.
+> ⏱ Time needed: ~20 minutes. Do this BEFORE the deadline rush - you can edit until the deadline.
 
 ---
 
-## 📍 Step 1 — Get set up on Devpost (5 min)
+## 📍 Step 1 - Get set up on Devpost (5 min)
 
 1. Create an account at https://devpost.com (use the same email you registered with).
 2. Open the hackathon page (link is shared by organizers) and click **"Join hackathon"**.
-3. Every team member should join — Devpost lets you add teammates to a submission.
+3. Every team member should join - Devpost lets you add teammates to a submission.
 
-## 📍 Step 2 — Create your project
+## 📍 Step 2 - Create your project
 
 1. On the hackathon page click **"Submit a project"** (or My Projects → Create project).
-2. Fill in each section using the template below — write it here first, then copy-paste.
+2. Fill in each section using the template below - write it here first, then copy-paste.
 3. Add your teammates under "Team".
 4. Attach your links: **GitHub repo, demo video, slides**.
 5. Click **Submit**. You can keep editing until the deadline.
@@ -27,11 +27,11 @@
 
 Short and memorable. Avoid generic names like "Hackathon Project".
 
-Example: SmartAssist — AI Study Companion
+Example: SmartAssist - AI Study Companion
 
 ## Elevator Pitch (1–2 sentences)
 
-This appears in the project gallery — make it count.
+This appears in the project gallery - make it count.
 
 Formula: **[Product] helps [who] do [what] by [how].**
 
@@ -51,17 +51,17 @@ Example: Upload your lecture notes and SmartAssist instantly turns them into str
 
 ## How we built it
 
-List your stack — Devpost also asks for "Built With" tags, so keep this handy:
+List your stack - Devpost also asks for "Built With" tags, so keep this handy:
 
 - **Frontend:** e.g. React, Flutter, Streamlit
 - **Backend:** e.g. Node.js, Python, Firebase
 - **Database:** e.g. Firestore, PostgreSQL, MongoDB
-- **APIs:** e.g. OpenAI, Google Cloud, Firebase Auth
+- **APIs:** e.g. an AI API, Google Cloud, Firebase Auth
 - **Cloud / Deployment:** e.g. Google Cloud, Vercel, Render
 
 ## Challenges we ran into
 
-Judges love honesty here — a real obstacle + how you handled it.
+Judges love honesty here - a real obstacle + how you handled it.
 
 Example: Authentication integration and database synchronization.
 
@@ -82,7 +82,7 @@ Example: Add mobile support, collaboration features, and export integrations.
 # 🔗 Required Links Checklist
 
 - [ ] **GitHub repository** (public! test in incognito)
-- [ ] **Demo video** (YouTube link — unlisted is fine, private is NOT)
+- [ ] **Demo video** (YouTube link - unlisted is fine, private is NOT)
 - [ ] **Slides** (set sharing to "anyone with the link can view")
 - [ ] **Live demo URL** (if deployed)
 - [ ] At least one **screenshot/image** uploaded to the gallery (projects with images get noticed)
@@ -91,7 +91,7 @@ Example: Add mobile support, collaboration features, and export integrations.
 
 # 💡 Tips for a Winning Devpost
 
-- **Write for a tired judge.** They read dozens of these — short paragraphs, clear headers, no jargon.
+- **Write for a tired judge.** They read dozens of these - short paragraphs, clear headers, no jargon.
 - **Lead with the problem.** If the problem is believable, the solution is interesting.
 - **Show, don't claim.** "Cut prep time from 2 hours to 5 minutes" beats "very efficient".
 - **Don't leave sections empty.** A short honest sentence is better than nothing.
@@ -99,6 +99,6 @@ Example: Add mobile support, collaboration features, and export integrations.
 # ⚠️ Common Mistakes (instant point-losers)
 
 - Private repo or broken video link 🔒
-- Submitting at 11:59 — Devpost gets slow at deadline; submit a draft early, edit after
+- Submitting at 11:59 - Devpost gets slow at deadline; submit a draft early, edit after
 - Tagline that says nothing ("A cool app built at a hackathon")
 - Forgetting to actually click **Submit** (a saved draft is not a submission!)

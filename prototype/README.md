@@ -1,6 +1,6 @@
 # ⚙️ Prototype Setup Guide
 
-> **Goal:** anyone — a judge, a mentor, a teammate — can clone your project and run it in under 5 minutes.
+> **Goal:** anyone - a judge, a mentor, a teammate - can clone your project and run it in under 5 minutes.
 > Replace the placeholders below with YOUR project's real steps, then delete anything that doesn't apply.
 
 ---
@@ -90,9 +90,9 @@ Give a 30-second test path so people see the magic immediately:
 
 Judges may not have time to install things. Always include at least ONE of:
 
-- **Live deployment** — Vercel / Render / Google Cloud link
-- **Screenshots or GIF** — put them in this folder and embed them here
-- **The demo video** — link to it
+- **Live deployment** - Vercel / Render / Google Cloud link
+- **Screenshots or GIF** - put them in this folder and embed them here
+- **The demo video** - link to it
 
 ---
 
@@ -108,10 +108,10 @@ Add the 2–3 errors your own team hit, e.g.:
 
 ## 🧠 Implementation Notes (optional but impressive)
 
-Briefly explain how the pieces fit — judges love a simple architecture story:
+Briefly explain how the pieces fit - judges love a simple architecture story:
 
 ```
-[ Frontend (React) ] → [ API (Node/Express) ] → [ OpenAI API ]
+[ Frontend (React) ] → [ API (Node/Express) ] → [ an AI API API ]
                                 ↓
                         [ Database (Firestore) ]
 ```
