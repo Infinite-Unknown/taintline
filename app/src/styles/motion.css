@@ -12,3 +12,4 @@
 .hint:not([hidden]){animation:fade-in var(--dur-fast) var(--ease-out) both}
 @keyframes mark-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .trace-animate .ch-breach::after,.trace-animate .ch-off::after{animation:mark-draw var(--dur-mark) var(--ease-out) both;animation-delay:calc(min(var(--i,0),16) * var(--stagger-mark))}
+@media (prefers-reduced-motion:reduce){.app-main.route-enter>*,.result-row,.stamp.is-new,.code-block,.hint:not([hidden]){animation:fade-in 150ms linear both;animation-delay:0ms} .trace-animate .ch-breach::after,.trace-animate .ch-off::after{animation:fade-in 150ms linear both;animation-delay:0ms} .btn:active:not(:disabled){transform:none} .rail-panel,.rail.is-open .rail-panel{transform:none;transition:opacity 150ms linear,visibility 0s linear 150ms} .rail.is-open .rail-panel{transition:opacity 150ms linear,visibility 0s}}
