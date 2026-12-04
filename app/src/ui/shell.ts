@@ -34,6 +34,23 @@ export function renderShell(root: HTMLElement): ShellApi {
   });
   const main = root.querySelector('main') as HTMLElement;
 
+  const rail = root.querySelector('.rail') as HTMLElement;
+  const menu = root.querySelector('.rail-menu') as HTMLButtonElement;
+  const setOpen = (open: boolean) => {
+    rail.classList.toggle('is-open', open);
+    menu.setAttribute('aria-expanded', String(open));
+  };
+  menu.addEventListener('click', () => setOpen(!rail.classList.contains('is-open')));
+  root.querySelector('.rail-panel')?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && rail.classList.contains('is-open')) {
+      setOpen(false);
+      menu.focus();
+    }
+  });
+
   return {
     main,
     setActive(route) {
