@@ -1,0 +1,65 @@
+import type { QueryOk } from '../db/demoDb';
+
+export function renderIdle(el: HTMLElement, text: string): void {
+  const p = document.createElement('p');
+  p.className = 'result-idle';
+  p.dataset.testid = 'result-idle';
+  p.textContent = text;
+  el.replaceChildren(p);
+}
+
+export function renderRows(el: HTMLElement, r: QueryOk): void {
+  const n = r.rows.length;
+  const count = document.createElement('p');
+  count.className = 'result-count';
+  count.dataset.testid = 'result-count';
+  count.textContent = n === 1 ? '1 row from the real database' : `${n} rows from the real database`;
+  el.replaceChildren(count);
+  if (n > 0) {
+    const table = document.createElement('table');
+    table.className = 'result-table';
+    table.dataset.testid = 'result-table';
+    const head = document.createElement('tr');
+    for (const col of r.columns) {
+      const th = document.createElement('th');
+      th.textContent = col;
+      head.appendChild(th);
+    }
+    const thead = document.createElement('thead');
+    thead.appendChild(head);
+    const tbody = document.createElement('tbody');
+    r.rows.forEach((row, k) => {
+      const tr = document.createElement('tr');
+      tr.className = 'result-row';
+      tr.style.setProperty('--i', String(k));
+      for (const cell of row) {
+        const td = document.createElement('td');
+        td.textContent = cell === null ? 'NULL' : String(cell);
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    });
+    table.append(thead, tbody);
+    el.appendChild(table);
+  } else {
+    const p = document.createElement('p');
+    p.className = 'result-empty';
+    p.textContent = 'The database returned no rows.';
+    el.appendChild(p);
+  }
+}
+
+export function renderError(el: HTMLElement, title: string, message: string): void {
+  const box = document.createElement('div');
+  box.className = 'notice notice-warning';
+  box.setAttribute('role', 'status');
+  box.dataset.testid = 'result-error';
+  const t = document.createElement('p');
+  t.className = 'notice-title';
+  t.textContent = title;
+  const pre = document.createElement('pre');
+  pre.className = 'notice-detail';
+  pre.textContent = message;
+  box.append(t, pre);
+  el.replaceChildren(box);
+}
