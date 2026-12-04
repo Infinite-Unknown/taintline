@@ -71,7 +71,7 @@ export function renderRows(el: HTMLElement, r: QueryOk, isLeak?: (row: QueryOk['
   }
 }
 
-export function renderError(el: HTMLElement, title: string, message: string): void {
+export function renderError(el: HTMLElement, title: string, message: string, detailKind: 'code' | 'text' = 'code'): void {
   const box = document.createElement('div');
   box.className = 'notice notice-warning';
   box.setAttribute('role', 'status');
@@ -79,9 +79,9 @@ export function renderError(el: HTMLElement, title: string, message: string): vo
   const t = document.createElement('p');
   t.className = 'notice-title';
   t.textContent = title;
-  const pre = document.createElement('pre');
-  pre.className = 'notice-detail';
-  pre.textContent = message;
-  box.append(t, pre);
+  const detail = document.createElement(detailKind === 'code' ? 'pre' : 'p');
+  detail.className = detailKind === 'code' ? 'notice-detail' : 'notice-detail-text';
+  detail.textContent = message;
+  box.append(t, detail);
   el.replaceChildren(box);
 }

@@ -92,7 +92,7 @@ export function mountLevel(body: HTMLElement, level: Level, ctx: AppContext): vo
     },
     () => {
       runBtn.textContent = lvl.submitLabel;
-      renderError(resultEl, 'The practice database could not start in this browser.', 'Reload the page to try again.');
+      renderError(resultEl, 'The practice database could not start in this browser.', 'Reload the page to try again.', 'text');
     },
   );
   if (ctx.progress[lvl.id].broken) stampBroken.hidden = false;
