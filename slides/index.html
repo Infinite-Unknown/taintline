@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Taintline</title>
+<style>
+@font-face{font-family:"Public Sans";font-weight:400;src:url(fonts/public-sans-latin-400-normal.woff2)}
+@font-face{font-family:"Public Sans";font-weight:600;src:url(fonts/public-sans-latin-600-normal.woff2)}
+@font-face{font-family:"Public Sans";font-weight:700;src:url(fonts/public-sans-latin-700-normal.woff2)}
+@font-face{font-family:"JetBrains Mono";font-weight:400;src:url(fonts/jetbrains-mono-latin-400-normal.woff2)}
+@font-face{font-family:"JetBrains Mono";font-weight:500;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}
+:root{--bg:#F2F6F6;--surface:#fff;--code:#E7EEEE;--rail:#0E3B3D;--rail-text:#E6F2F1;--rail-muted:#9FC2C0;--text:#0D1B1C;--muted:#4B5E5F;--border:#CBD8D8;--accent:#0A6B6A;--taint:#7A4100;--taint-bg:#FFE9C2;--success:#0B6B3A;--success-bg:#DDF5E6;--danger:#B3261E;--danger-bg:#FDE4E1}
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box}html,body{margin:0;background:#fff}
+body{font-family:"Public Sans",system-ui,sans-serif;color:var(--text)}
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;padding:96px 120px;background:var(--bg);page-break-after:always;break-after:page;display:flex;flex-direction:column}
+.slide.dark{background:var(--rail);color:var(--rail-text)}
+.num{position:absolute;right:56px;bottom:40px;font-size:24px;color:var(--muted)}
+.dark .num{color:var(--rail-muted)}
+h1{font-size:132px;line-height:1.05;margin:0 0 24px;font-weight:700}
+h2{font-size:76px;line-height:1.1;margin:0 0 40px;font-weight:700}
+p,li{font-size:38px;line-height:1.4;margin:0 0 20px}
+.kicker{font-size:28px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:24px}
+.dark .kicker{color:var(--rail-muted)}
+.row{display:flex;gap:64px;flex:1;min-height:0;align-items:center}
+.col{flex:1;min-width:0}
+.shot{border:2px solid var(--border);border-radius:12px;box-shadow:0 8px 24px rgba(14,59,61,.12);background:#fff;display:block;width:100%}
+.shot-wrap{flex:1.35;min-width:0}
+code,.mono{font-family:"JetBrains Mono",monospace}
+.amber{background:var(--taint-bg);color:var(--taint);padding:0 8px;border-radius:4px;font-family:"JetBrains Mono",monospace}
+.red{background:var(--danger-bg);color:var(--danger);padding:0 8px;border-radius:4px;font-family:"JetBrains Mono",monospace;text-decoration:underline}
+.chip{display:inline-block;font-size:30px;font-weight:600;padding:6px 18px;border-radius:8px;margin-right:12px}
+.broken{background:var(--danger-bg);color:var(--danger)}.fixed{background:var(--success-bg);color:var(--success)}
+.flow{display:flex;gap:28px;align-items:stretch;margin-top:24px}
+.step{flex:1;background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:32px 28px}
+.step b{display:block;font-size:30px;color:var(--accent);margin-bottom:12px}
+.step h3{font-size:42px;margin:0 0 16px;line-height:1.15}
+.step p{font-size:30px;line-height:1.35;margin:0 0 12px}
+.step code{font-size:26px;color:var(--muted);display:block;margin-top:8px}
+.arrow{align-self:center;font-size:56px;color:var(--accent)}
+.rowfix{display:flex;gap:28px;margin-top:36px}
+.lead{font-size:44px;line-height:1.35;max-width:1500px}
+ul{padding-left:44px;margin:0}
+.cite li{font-size:32px;margin-bottom:12px}
+.ai{margin-top:28px;font-size:40px;font-weight:600;color:var(--rail-text);border-top:2px solid var(--rail-muted);padding-top:24px}
+</style></head><body>
+<section class="slide dark"><div class="num">1 / 6</div><div class="row"><div class="col" style="flex:1.1"><div class="kicker">305 CodeFest Edition, December 2026 - Technical Competition</div><h1>Taintline</h1><p class="lead" style="color:var(--rail-text)">See the exact moment your input becomes code. Then make it stay data.</p><p style="margin-top:56px;color:var(--rail-muted)">Team: Infinite (solo entry)</p></div><div class="shot-wrap"><img class="shot" src="../assets/screenshots/level1-broken-1440.png" alt="Taintline level 1 after the attack"></div></div></section>
+<section class="slide "><div class="num">2 / 6</div><div class="kicker">Problem</div><h2>Tutorials give a verdict, not the mechanism</h2><div class="row"><div class="col"><p>Beginners hear "never build queries from user input" and "escape your output".</p><p>They rarely see which of the characters they typed actually crossed from data into code, or what the app's own code did once it did.</p><p>Without that moment, injection stays a rule to memorise, and the fix looks like magic.</p></div><div class="shot-wrap"><img class="shot" src="../assets/screenshots/level1-firstview-1440.png" alt="Level 1 first screen: a login form and the live query"></div></div></section>
+<section class="slide "><div class="num">3 / 6</div><div class="kicker">Solution</div><h2>Break it, watch it happen, fix it, replay it</h2><div class="row"><div class="col"><p>Taintline is a lab that runs in the browser. Type an attack into a small demo app.</p><p>Each character keeps its origin: the <span class="amber">typed</span> ones are marked, and the ones that became SQL or HTML are <span class="red">marked as code</span>, with a text label and a count.</p><p>Apply the fix and the same payload replays. It stays a value, and the result is 0 rows or plain text.</p></div><div class="shot-wrap"><img class="shot" src="../assets/screenshots/level1-fixed-1440.png" alt="Level 1 with the fix applied: 0 rows"></div></div></section>
+<section class="slide "><div class="num">4 / 6</div><div class="kicker">Workflow</div><h2>Four steps, all in the page</h2><div class="flow">
+<div class="step"><b>1</b><h3>Tag</h3><p>Typed text is joined to the app's own text, one tagged character at a time.</p><code>engine/taint.ts</code></div><div class="arrow">&rarr;</div>
+<div class="step"><b>2</b><h3>Tokenise</h3><p>The string is split into SQL or HTML tokens the way the real engine reads it.</p><code>engine/sqlTokens.ts<br>engine/htmlTrace.ts</code></div><div class="arrow">&rarr;</div>
+<div class="step"><b>3</b><h3>Run for real</h3><p>SQLite compiled to WebAssembly answers the query. The HTML renders in a sandboxed frame.</p><code>db/browserDb.ts (sql.js)<br>lab/sandboxFrame.ts</code></div><div class="arrow">&rarr;</div>
+<div class="step"><b>4</b><h3>Trace and fix</h3><p>Tags are compared with tokens to mark what became code. Then the fix replays the payload.</p><code>engine/sqlTrace.ts<br>engine/htmlTrace.ts</code></div></div>
+<p style="margin-top:48px;font-size:34px;color:var(--muted)">No server, no account, no API key. 59 unit tests and 29 end-to-end tests pass.</p></section>
+<section class="slide "><div class="num">5 / 6</div><div class="kicker">Impact</div><h2>Practice the fix you will use at work</h2><div class="row"><div class="col"><p>For students learning web development, three levels cover the two most common injection mistakes: string-built queries and unescaped output.</p><p><span class="chip broken">BROKEN</span><span class="chip fixed">FIXED</span></p><p>The lab report keeps each level's stamps and the payload used, even after a reload.</p><p>It is static files with made-up data, so a class can run it from the repo.</p></div><div class="shot-wrap"><img class="shot" src="../assets/screenshots/level3-fixed-1440.png" alt="Level 3 fixed: the comment shown as plain text"></div></div></section>
+<section class="slide dark"><div class="num">6 / 6</div><div class="kicker">Citations</div><h2>What this build stands on</h2><ul class="cite"><li>sql.js (SQLite compiled to WebAssembly), MIT licence</li><li>Public Sans and JetBrains Mono fonts via @fontsource, SIL Open Font License</li><li>Vite, TypeScript, Vitest, jsdom, Playwright (development tools)</li><li>Starter template: Hack University starter-hackathon-project</li><li>Music: an original bed synthesised for the videos, no third-party audio</li><li>Datasets and third-party APIs: none, all demo data is made up</li></ul><div class="ai">AI tools used: Kokoro and Claude</div></section>
+</body></html>
