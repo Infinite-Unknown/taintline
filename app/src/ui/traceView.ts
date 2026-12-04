@@ -15,7 +15,8 @@ export function renderTrace(container: HTMLElement, trace: Trace, opts: TraceVie
   const pre = el('pre', 'trace-code');
   pre.dataset.testid = 'trace-code';
   if (opts.animate) pre.classList.add('trace-animate');
-  let n = 0;
+  let nBreach = 0;
+  let nOff = 0;
   let run: { mark: Mark; text: string } | null = null;
   const groups: { mark: Mark; text: string }[] = [];
   for (const c of trace.chars) {
@@ -25,10 +26,13 @@ export function renderTrace(container: HTMLElement, trace: Trace, opts: TraceVie
       groups.push(run);
     }
   }
+  const breachGroups = groups.filter((g) => g.mark === 'breach').length;
   for (const g of groups) {
     const span = el('span', 'ch ch-' + g.mark, g.text);
     span.dataset.mark = g.mark;
-    if (g.mark === 'breach' || g.mark === 'off') span.style.setProperty('--i', String(n++));
+    // Breach marks draw first; strike lines continue the count after them.
+    if (g.mark === 'breach') span.style.setProperty('--i', String(nBreach++));
+    else if (g.mark === 'off') span.style.setProperty('--i', String(breachGroups + nOff++));
     pre.appendChild(span);
   }
   container.appendChild(pre);

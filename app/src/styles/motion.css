@@ -10,3 +10,5 @@
 .stamp.is-new{animation:stamp-in 220ms var(--ease-out) both}
 .code-block{animation:fade-in var(--dur-fast) var(--ease-out) both}
 .hint:not([hidden]){animation:fade-in var(--dur-fast) var(--ease-out) both}
+@keyframes mark-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.trace-animate .ch-breach::after,.trace-animate .ch-off::after{animation:mark-draw var(--dur-mark) var(--ease-out) both;animation-delay:calc(min(var(--i,0),16) * var(--stagger-mark))}
