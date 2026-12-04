@@ -64,9 +64,11 @@ export function mountHtmlLevel(body: HTMLElement, level: HtmlLevel, ctx: AppCont
     lastValues = v;
     drawTrace(true);
     wrap.dataset.pending = 'true';
+    runBtn.disabled = true;
     const entry = plain(buildTainted(parts(v)));
     const outcome = await renderGuestbook(frame, [...seedEntries, entry]);
     wrap.dataset.pending = 'false';
+    runBtn.disabled = false;
     if (outcome.ran) {
       status.dataset.state = 'ran';
       status.textContent = `The page ran your code: alert(${outcome.message}) was called.`;

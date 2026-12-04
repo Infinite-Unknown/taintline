@@ -67,4 +67,11 @@ export function mountReport(body: HTMLElement, ctx: AppContext): void {
   });
 
   body.replaceChildren(table, lessons, btn);
+  if (ctx.storage === null) {
+    const warn = document.createElement('p');
+    warn.className = 'notice notice-warning';
+    warn.dataset.testid = 'storage-warning';
+    warn.textContent = 'Progress cannot be saved in this browser; it will reset on reload.';
+    body.prepend(warn);
+  }
 }
