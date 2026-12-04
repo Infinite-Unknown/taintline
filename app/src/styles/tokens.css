@@ -35,6 +35,8 @@
   --leading-body: 1.375rem;/* 22px */
   --leading-small: 1.125rem;/* 18px */
   --leading-code: 1.375rem;/* 22px */
+  --text-trace: 1rem;      /* 16px, hero trace on desktop */
+  --leading-trace: 1.75rem;/* 28px */
 
   /* shape */
   --radius-sm: 4px;

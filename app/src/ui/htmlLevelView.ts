@@ -109,6 +109,8 @@ export function mountHtmlLevel(body: HTMLElement, level: HtmlLevel, ctx: AppCont
   const hint = q('hint');
   q('hint-toggle').addEventListener('click', () => {
     hint.hidden = !hint.hidden;
+    q('hint-toggle').textContent = hint.hidden ? 'Show a hint' : 'Hide the hint';
+    q('hint-toggle').setAttribute('aria-expanded', String(!hint.hidden));
   });
   q('hint-use').addEventListener('click', () => {
     const field = body.querySelector(`#f-${level.hint.field}`) as HTMLInputElement;

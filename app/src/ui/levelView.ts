@@ -18,7 +18,7 @@ export function levelMarkup(level: Level, traceTitle: string): string {
       return `<div class="field"><label for="f-${f.name}"></label>${control}</div>`;
     })
     .join('');
-  return `<div class="level-grid"><div class="level-col level-col-left"><section class="pane pane-target"><div class="pane-head"><h2></h2></div><form class="target-form" data-testid="target-form" novalidate>${fields}<div class="form-actions"><button type="submit" class="btn btn-primary" data-testid="run"></button><button type="button" class="btn-text" data-testid="hint-toggle">Show a hint</button></div><div class="hint" data-testid="hint" hidden><code class="payload-chip"></code><button type="button" class="btn btn-secondary btn-small" data-testid="hint-use">Use this</button></div></form></section><section class="pane pane-code"><div class="pane-head"><h2>App code</h2></div><div class="tabs" role="tablist" aria-label="Code version"><button type="button" role="tab" aria-selected="true" data-testid="tab-vulnerable">Vulnerable</button><button type="button" role="tab" aria-selected="false" data-testid="tab-fixed">Fixed</button></div><pre class="code-block" data-testid="app-code"></pre><button type="button" class="btn btn-secondary" data-testid="apply-fix">Apply the fix</button></section></div><div class="level-col level-col-right"><section class="pane pane-trace"><div class="pane-head"><h2>${traceTitle}</h2></div><div class="trace" data-testid="trace"></div></section><section class="pane pane-result"><div class="pane-head"><h2>Result</h2><span class="stamps"><span class="stamp stamp-broken" data-testid="stamp-broken" hidden>BROKEN</span><span class="stamp stamp-fixed" data-testid="stamp-fixed" hidden>FIXED</span></span></div><div class="result" data-testid="result"></div></section></div></div>`;
+  return `<div class="level-grid"><div class="level-col level-col-left"><section class="pane pane-target"><div class="pane-head"><h2></h2></div><form class="target-form" data-testid="target-form" novalidate>${fields}<div class="form-actions"><button type="submit" class="btn btn-primary" data-testid="run"></button><button type="button" class="btn-text" data-testid="hint-toggle" aria-expanded="false">Show a hint</button></div><div class="hint" data-testid="hint" hidden><code class="payload-chip"></code><button type="button" class="btn btn-secondary btn-small" data-testid="hint-use">Use this</button></div></form></section><section class="pane pane-code"><div class="pane-head"><h2>App code</h2></div><div class="tabs" role="tablist" aria-label="Code version"><button type="button" role="tab" aria-selected="true" data-testid="tab-vulnerable">Vulnerable</button><button type="button" role="tab" aria-selected="false" data-testid="tab-fixed">Fixed</button></div><pre class="code-block" data-testid="app-code"></pre><button type="button" class="btn btn-secondary" data-testid="apply-fix">Apply the fix</button></section></div><div class="level-col level-col-right"><section class="pane pane-trace"><div class="pane-head"><h2>${traceTitle}</h2></div><div class="trace" data-testid="trace"></div></section><section class="pane pane-result"><div class="pane-head"><h2>Result</h2><span class="stamps"><span class="stamp stamp-broken" data-testid="stamp-broken" hidden>BROKEN</span><span class="stamp stamp-fixed" data-testid="stamp-fixed" hidden>FIXED</span></span></div><div class="result" data-testid="result"></div></section></div></div>`;
 }
 
 /** Fill in the text parts of the level markup (kept out of the template so no level text is parsed as HTML). */
@@ -117,8 +117,9 @@ export function mountLevel(body: HTMLElement, level: Level, ctx: AppContext): vo
       renderError(resultEl, 'The database rejected this query', res.error);
       return;
     }
-    renderRows(resultEl, res);
     const broken = lvl.isBroken(res, v);
+    const leak = mode === 'vulnerable' && broken ? (row: (typeof res.rows)[number]) => lvl.isBroken({ ...res, rows: [row] }, v) : undefined;
+    renderRows(resultEl, res, leak);
     if (mode === 'vulnerable' && broken) {
       stampBroken.hidden = false;
       stampBroken.classList.add('is-new');
@@ -151,6 +152,8 @@ export function mountLevel(body: HTMLElement, level: Level, ctx: AppContext): vo
   const hint = q('hint');
   q('hint-toggle').addEventListener('click', () => {
     hint.hidden = !hint.hidden;
+    q('hint-toggle').textContent = hint.hidden ? 'Show a hint' : 'Hide the hint';
+    q('hint-toggle').setAttribute('aria-expanded', String(!hint.hidden));
   });
   q('hint-use').addEventListener('click', () => {
     const field = body.querySelector(`#f-${lvl.hint.field}`) as HTMLInputElement;

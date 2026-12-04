@@ -18,7 +18,7 @@ export function renderLoading(el: HTMLElement): void {
   el.replaceChildren(box);
 }
 
-export function renderRows(el: HTMLElement, r: QueryOk): void {
+export function renderRows(el: HTMLElement, r: QueryOk, isLeak?: (row: QueryOk['rows'][number]) => boolean): void {
   const n = r.rows.length;
   const count = document.createElement('p');
   count.className = 'result-count';
@@ -38,10 +38,15 @@ export function renderRows(el: HTMLElement, r: QueryOk): void {
     const thead = document.createElement('thead');
     thead.appendChild(head);
     const tbody = document.createElement('tbody');
+    let leaks = 0;
     r.rows.forEach((row, k) => {
       const tr = document.createElement('tr');
       tr.className = 'result-row';
       tr.style.setProperty('--i', String(k));
+      if (isLeak?.(row)) {
+        tr.classList.add('is-leak');
+        leaks++;
+      }
       for (const cell of row) {
         const td = document.createElement('td');
         td.textContent = cell === null ? 'NULL' : String(cell);
@@ -51,6 +56,13 @@ export function renderRows(el: HTMLElement, r: QueryOk): void {
     });
     table.append(thead, tbody);
     el.appendChild(table);
+    if (leaks > 0) {
+      const note = document.createElement('p');
+      note.className = 'result-leak';
+      note.dataset.testid = 'result-leak';
+      note.textContent = leaks === 1 ? '1 row here leaked: the app should never show it.' : leaks + ' rows here leaked: the app should never show them.';
+      count.after(note);
+    }
   } else {
     const p = document.createElement('p');
     p.className = 'result-empty';
