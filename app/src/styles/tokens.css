@@ -1,0 +1,69 @@
+:root {
+  /* colour roles */
+  --color-bg: #F2F6F6;            /* page ground, tinted from the teal */
+  --color-surface: #FFFFFF;       /* work panes */
+  --color-surface-code: #E7EEEE;  /* code and trace pane ground */
+  --color-rail: #0E3B3D;          /* shell rail (committed colour) */
+  --color-rail-text: #E6F2F1;
+  --color-rail-muted: #9FC2C0;
+  --color-text: #0D1B1C;
+  --color-text-muted: #4B5E5F;
+  --color-border: #CBD8D8;
+  --color-border-strong: #6B8283;
+  --color-accent: #0A6B6A;        /* primary action, focus ring, links */
+  --color-accent-hover: #085857;
+  --color-accent-text: #FFFFFF;
+  --color-taint: #7A4100;         /* characters the learner typed */
+  --color-taint-bg: #FFE9C2;
+  --color-success: #0B6B3A;       /* fix held */
+  --color-success-bg: #DDF5E6;
+  --color-warning: #9A3412;       /* query error, unsupported syntax */
+  --color-warning-bg: #FFEDD5;
+  --color-danger: #B3261E;        /* input became code */
+  --color-danger-bg: #FDE4E1;
+
+  /* type */
+  --font-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --text-h1: 1.75rem;      /* 28px */
+  --text-h2: 1.125rem;     /* 18px */
+  --text-body: 0.9375rem;  /* 15px */
+  --text-small: 0.8125rem; /* 13px */
+  --text-code: 0.875rem;   /* 14px */
+  --leading-h1: 2.125rem;  /* 34px */
+  --leading-h2: 1.5rem;    /* 24px */
+  --leading-body: 1.375rem;/* 22px */
+  --leading-small: 1.125rem;/* 18px */
+  --leading-code: 1.375rem;/* 22px */
+
+  /* shape */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-pane: 0 1px 2px rgba(14, 59, 61, 0.08), 0 1px 1px rgba(14, 59, 61, 0.04);
+  --shadow-raised: 0 8px 24px rgba(14, 59, 61, 0.12);
+  --focus-ring: 0 0 0 3px rgba(10, 107, 106, 0.35);
+
+  /* spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* layout */
+  --rail-width: 248px;
+  --content-max: 1120px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 160ms;
+  --dur-fast: 180ms;
+  --dur-base: 240ms;
+  --dur-mark: 320ms;
+  --stagger-mark: 24ms;
+}
